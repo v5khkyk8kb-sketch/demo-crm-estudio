@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Demo del CRM · Lena &amp; Asociados">
+<meta property="og:description" content="Demo navegable hecha por RecoverAI, con datos inventados.">
+<title>Demo CRM Lena</title>
+<meta name="claude:search" content="Demo navegable de un CRM para un estudio contable, jurídico y notarial, con datos inventados. Muestra la pantalla Hoy, los vencimientos del mes por cliente, un embudo de consultas por pack, asuntos con sus pasos, agenda, documentos con buscador y fichas de debida diligencia. Barra lateral azul marino y tarjetas sobrias, como una app de gestión de despacho.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@600&family=Raleway:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f2f5f9,#0a1520);--card:light-dark(#ffffff,#12233a);--ink:light-dark(#13243a,#e8eef4);--muted:light-dark(#5b6b7c,#9fb0c2);
+--line:light-dark(#e2e8ef,#22374f);--tint:light-dark(#e9f1f7,#1a3049);--vto:light-dark(#d1e0eb,#1d3550);--panel:light-dark(#f6f8fb,#0f1e31);
+--navy:#172a40;--azul:light-dark(#0c3c60,#9fc9e0);--medio:light-dark(#39729b,#8fbfdc);--tinta-btn:light-dark(#ffffff,#0a1520);
+--rojo:light-dark(#c0362c,#ff8a80);--rojo-bg:light-dark(#fdecea,#3a1f22);--ok:light-dark(#1f6f5c,#7fd1b9);--ok-bg:light-dark(#e3f4ef,#163a33);
+--sombra:0 1px 2px rgb(16 36 61/.05),0 10px 28px rgb(16 36 61/.07);--r:16px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Open Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Raleway,"Open Sans",sans-serif;line-height:1.1;margin:0;letter-spacing:-.01em}
+a{color:var(--azul)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--medio);outline-offset:2px}
+.app{display:grid;grid-template-columns:256px minmax(0,1fr);min-height:100%}
+aside{background:linear-gradient(180deg,#172a40,#0f2238);color:#fff;padding:24px 14px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.marca{font-family:"Playfair Display",Georgia,serif;font-size:26px;letter-spacing:.02em;line-height:1;padding:0 8px}
+.marca small{display:block;font:13px/1.3 "Open Sans",sans-serif;color:#a9bccd;letter-spacing:0;margin-top:6px}
+nav{display:flex;flex-direction:column;gap:2px}
+nav a{color:#d5e0ea;text-decoration:none;padding:10px 12px;border-radius:12px;display:flex;gap:10px;align-items:center;min-height:44px}
+nav a svg{flex:none;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+nav a span.t{flex:1}
+nav a:hover{background:rgb(255 255 255/.07)}
+nav a[aria-current=page]{background:rgb(110 176 204/.2);color:#fff;font-weight:600}
+nav b{margin-left:auto;background:#c0362c;color:#fff;border-radius:10px;padding:0 7px;font-size:13px;line-height:20px}
+.grupo{font-size:13px;color:#8fa5b9;padding:14px 12px 4px}
+.pie{margin-top:auto;font-size:13px;color:#a9bccd;padding:0 8px}
+main{padding:28px clamp(16px,3vw,44px) 56px;max-width:1280px;width:100%}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;margin-bottom:14px}
+.top h1{font-size:clamp(32px,4vw,44px);font-weight:700}
+.demo{font-size:13px;color:var(--muted);margin:0}
+.view[hidden]{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px;border-radius:var(--r);box-shadow:var(--sombra)}
+.card h2{font-size:19px;margin-bottom:12px}
+.cabeza{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:8px}
+.cabeza h2{margin:0}
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:18px}
+.cifra{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sombra);padding:16px 18px;font-family:Raleway,sans-serif;font-size:36px;font-weight:700;line-height:1;color:var(--azul)}
+.cifra.urg{color:var(--rojo)}
+.cifra span{display:block;font:14px/1.35 "Open Sans",sans-serif;color:var(--muted);margin-top:8px;font-weight:400}
+ul.lista{list-style:none;margin:0;padding:0}
+ul.lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+ul.lista li:first-child{border-top:0}
+.dia{flex:none;width:54px;text-align:center;background:var(--navy);color:#fff;padding:7px 0;border-radius:12px;font-family:Raleway,sans-serif}
+.dia strong{display:block;font-size:22px;line-height:1}
+.dia small{font-size:13px;text-transform:lowercase;opacity:.85}
+.dia.urg{background:var(--rojo);color:light-dark(#ffffff,#2a0b0b)}
+.txt{flex:1}
+.txt b{display:block}
+.sub{color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid transparent;background:var(--tint);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:14px;min-height:44px}
+.chip.hecho{background:var(--ok-bg);color:var(--ok);text-decoration:line-through}
+.chip:hover{border-color:var(--medio)}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;background:var(--tint);color:var(--ink)}
+.tag.rojo{background:var(--rojo-bg);color:var(--rojo)}
+.tag.verde{background:var(--ok-bg);color:var(--ok)}
+.gana{background:var(--azul);color:var(--tinta-btn)}
+.vtos{background:var(--card);border:1px solid var(--line);box-shadow:var(--sombra);padding:22px;border-radius:var(--r)}
+.vtos h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(28px,4vw,38px);font-weight:600;margin-bottom:4px}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.filtros button,.btn{background:var(--card);color:var(--ink);border:1px solid var(--line);padding:9px 16px;min-height:44px;border-radius:999px}
+.filtros button[aria-pressed=true],.btn.pri{background:#0c3c60;color:#fff;border-color:#0c3c60}
+.btn:hover,.filtros button:hover{border-color:var(--medio)}
+.packs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tablero{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:14px;overflow-x:auto;padding-bottom:8px}
+.col{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:10px}
+.col h3{font-size:15px;color:var(--muted)}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 1px 2px rgb(16 36 61/.05)}
+.cc .mov{display:flex;gap:6px;margin-top:8px}
+.cc .mov button{flex:1;min-height:40px;background:var(--tint);border:0;color:var(--ink);border-radius:10px}
+textarea,input[type=search],input[type=text]{width:100%;font:16px/1.4 "Open Sans",sans-serif;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.wa{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;margin-bottom:16px}
+.res{font-size:15px;margin-top:6px}
+.pasos{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.pasos button{width:100%;text-align:left;display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:9px 12px;min-height:44px;border-radius:12px}
+.pasos .m{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--medio);display:grid;place-items:center;font-size:13px;font-weight:700}
+.pasos .e2 .m{background:var(--medio);color:var(--tinta-btn)}
+.pasos .e1 .m{border-color:var(--azul);box-shadow:inset 0 0 0 4px var(--panel);background:var(--azul)}
+.pasos .e3{border-color:var(--rojo);background:var(--rojo-bg)}
+.pasos .e3 .m{border-color:var(--rojo);color:var(--rojo)}
+.pasos .e2 span{color:var(--muted)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Raleway,sans-serif;color:var(--muted);font-size:14px;font-weight:600}
+tbody tr:hover td{background:var(--panel)}
+tr.sel td{background:var(--tint)}
+td button{background:none;border:0;color:var(--azul);text-decoration:underline;padding:0;text-align:left;min-height:44px}
+mark{background:light-dark(#ffe58a,#5a4a00);color:inherit;border-radius:3px}
+.candado{font-size:14px;color:var(--muted)}
+.ev{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.ev:first-of-type{border-top:0}
+.ev time{font-weight:600;color:var(--azul)}
+#dlg{position:fixed;inset:0;background:rgb(10 20 32/.55);display:grid;place-items:center;padding:16px;z-index:9}
+#dlg .card{max-width:460px;width:100%}
+#dlg label{display:block;margin:12px 0 4px;font-weight:600}
+#dlg .acc{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.nota{font-size:13px;color:var(--muted);margin-top:10px}
+.barras .fila{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 5.5em;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.barras .fila:first-child{border-top:0}
+.barra{height:12px;background:var(--tint);border-radius:999px;overflow:hidden}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,#39729b,#0c3c60);border-radius:999px}
+.num{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(min-width:601px){table.ancha{min-width:780px}table.ancha td:first-child{min-width:15em}}
+.prop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}
+.prop:first-child{border-top:0}
+.prop .acc{display:flex;gap:8px}
+.ejemplo{font-size:13px;color:var(--muted);margin:0 0 14px}
+.valor{font-size:17px;margin:0 0 18px;max-width:70ch}
+.destacados{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+.destacado{display:flex;flex-direction:column;gap:6px;justify-content:space-between;background:radial-gradient(120% 140% at 100% 0%,#2f6a93 0%,#0c3c60 45%,#172a40 100%);color:#fff;text-decoration:none;padding:20px;border-radius:20px;min-height:110px;box-shadow:var(--sombra)}
+.destacado b{font-family:"Playfair Display",Georgia,serif;font-size:23px;font-weight:600;line-height:1.2}
+.destacado span{color:#a9d4ea;font-weight:600}
+.firma{font-size:14px;color:var(--muted);margin:-8px 0 16px}
+button.link{background:none;border:0;padding:0;color:var(--azul);font-weight:600;text-decoration:underline;min-height:44px}
+.seguro{margin-bottom:18px}
+.tildes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px 20px}
+.tildes li{display:flex;gap:10px;align-items:flex-start}
+.tildes li::before{content:"\2713";flex:none;width:24px;height:24px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;font-weight:700;font-size:14px}
+.cta .acc{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.pasos-cta{margin:14px 0 0;padding-left:22px;display:grid;gap:4px}
+.confianza{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--ok-bg);color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.cols>div{display:flex;flex-direction:column;gap:18px}
+.marca-fila{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ir-cta{background:#6eb0cc;color:#0a1520;border:0;border-radius:999px;padding:8px 14px;font-weight:600;min-height:40px}
+.solo-cel{display:none}
+.pie{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.pie-demo{margin-top:28px}
+.ver{display:inline-flex;align-items:center;margin-top:10px;text-decoration:none}
+.cta{margin-top:18px;background:linear-gradient(135deg,var(--card),var(--tint))}
+.cta p{margin:0}
+.kw{width:100%;display:flex;gap:10px;align-items:center;justify-content:space-between;text-align:left;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 12px;min-height:44px}
+.kw[aria-pressed=true]{border-color:var(--medio);background:var(--tint)}
+.pos{flex:none;font-family:Raleway,sans-serif;font-weight:700;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.spark{display:flex;align-items:flex-end;gap:6px;height:72px;margin:10px 0}
+.spark i{flex:1;background:linear-gradient(180deg,#39729b,#0c3c60);border-radius:6px 6px 2px 2px;min-height:4px}
+.lista-kw{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.destacado,.cc,.kw,.btn,.chip,nav a{transition:transform .15s,box-shadow .15s,background .15s,border-color .15s}.destacado:hover,.cc:hover{transform:translateY(-2px)}}
+@media(max-width:900px){
+.app{grid-template-columns:minmax(0,1fr)}
+aside{position:sticky;height:auto;padding:12px 16px;gap:8px;z-index:5;overflow:visible}
+.marca{font-size:22px;padding:0}.marca small,.pie,nav .grupo{display:none}
+nav{flex-direction:row;overflow-x:auto;gap:4px;margin:0 -16px;padding:0 16px;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+nav a{flex:none;padding:8px 12px}
+nav a svg{display:none}
+main{padding-top:16px}
+.wa{grid-template-columns:minmax(0,1fr)}
+.grid .primero,.cols .primero{order:-1}
+.cols{grid-template-columns:minmax(0,1fr)}.cols>div{display:contents}
+.solo-cel{display:inline-flex;align-items:center}
+.destacado b{font-size:19px}.destacado{min-height:0;padding:16px}.cifra{font-size:32px}
+}
+@media(max-width:600px){.barras .fila{grid-template-columns:minmax(0,1fr) 5.5em}.barras .fila .barra{grid-column:1/-1;grid-row:2}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}.ev{grid-template-columns:minmax(0,1fr)}.cifras{grid-template-columns:repeat(2,minmax(0,1fr))}
+ul.lista li.v{display:grid;grid-template-columns:54px minmax(0,1fr);column-gap:12px}
+li.v .txt{display:contents}
+li.v .dia{grid-row:1 / span 2}
+li.v .txt>b,li.v .txt>.sub{grid-column:2}
+li.v .chips{grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+li.v .chip{width:100%}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="app">
+<aside>
+ <div class="marca-fila"><div class="marca">LENA &amp; ASOC.<small>estudio contable jurídico notarial</small></div><button class="ir-cta solo-cel" data-ir="cta">Coordinar reunión</button></div>
+ <nav id="menu" aria-label="Secciones">
+  <a href="#hoy" data-v="hoy">Hoy <b id="n-hoy"></b></a>
+  <a href="#vencimientos" data-v="vencimientos">Vencimientos</a>
+  <a href="#consultas" data-v="consultas">Consultas</a>
+  <a href="#clientes" data-v="clientes">Clientes</a>
+  <a href="#asuntos" data-v="asuntos">Asuntos</a>
+  <a href="#agenda" data-v="agenda">Agenda</a>
+  <a href="#documentos" data-v="documentos">Documentos</a>
+  <a href="#diligencia" data-v="diligencia">Debida diligencia</a>
+  <span class="grupo">Marketing</span>
+  <a href="#instagram" data-v="instagram">Instagram</a>
+  <a href="#embudo" data-v="embudo">Embudo</a>
+  <a href="#meta-ads" data-v="meta-ads">Meta Ads <b id="n-ads"></b></a>
+  <a href="#seo" data-v="seo">SEO</a>
+  <a href="#mas" data-v="mas">Más</a>
+ </nav>
+ <div class="pie"><button class="ir-cta" data-ir="cta">Coordinar la reunión</button><span>Demo hecha por RecoverAI</span></div>
+</aside>
+<main>
+ <header class="top">
+  <h1 id="titulo">Hoy</h1>
+ </header>
+
+ <section class="view" id="v-hoy">
+  <p class="valor"><b>Así empieza el día en Lena: lo que vence, lo que está trabado y lo que espera respuesta, en una sola pantalla.</b></p>
+  <p class="firma">Demo hecha por RecoverAI para Lena &amp; Asociados · <button class="link" data-ir="cta">Coordinar la reunión &rarr;</button></p>
+  <div class="cifras" id="cifras"></div>
+  <p class="ejemplo">Datos de ejemplo. Las fechas de diciembre son las de su posteo de Instagram.</p>
+  <div class="destacados">
+   <a class="destacado" href="#vencimientos"><b>Sus vencimientos del mes, cliente por cliente</b><span>Ver diciembre &rarr;</span></a>
+   <a class="destacado" href="#consultas"><b>Peguen un mensaje de su WhatsApp y véanlo entrar al pack</b><span>Probar &rarr;</span></a>
+  </div>
+  <div class="card seguro"><h2>Sus datos, cuidados</h2><ul class="tildes">
+   <li>En servidores de la Unión Europea</li>
+   <li>Entra solo quien ustedes invitan, con verificación en dos pasos</li>
+   <li>Queda registrado quién abre cada papel</li>
+   <li>La IA que programa el sistema nunca ve sus datos</li>
+  </ul></div>
+  <div class="cols">
+   <div>
+    <div class="card"><h2>Vencen en los próximos 7 días</h2><p class="sub" style="margin:-6px 0 4px">Tocá un cliente de esta lista para marcarlo cumplido.</p><ul class="lista" id="hoy-vtos"></ul><a class="btn ver" id="hoy-ver" href="#vencimientos"></a></div>
+   </div>
+   <div>
+    <div class="card primero"><h2>Hoy y mañana</h2><div id="hoy-agenda"></div></div>
+    <div class="card"><h2>Consultas que esperan respuesta</h2><ul class="lista" id="hoy-consultas"></ul></div>
+    <div class="card"><h2>Trabados</h2><ul class="lista" id="hoy-trabados"></ul></div>
+   </div>
+  </div>
+  <div class="card cta" id="cta"><h2>¿Lo arrancamos?</h2><p>Con 13 respuestas y su logo armamos su CRM con sus clientes, sus packs y su calendario de vencimientos.</p>
+   <ol class="pasos-cta"><li><b>Reunión</b> con las 13 preguntas.</li><li><b>Primera versión</b> con sus clientes, sus packs y su calendario.</li><li><b>Capacitación</b> para el equipo.</li></ol>
+   <p class="confianza"><b>Antes de cargar un solo dato, firmamos con ustedes un contrato de confidencialidad y encargo de datos.</b> Está hecho sobre el mismo sistema que usamos todos los días en nuestros propios negocios.</p>
+   <div class="acc"><button class="btn pri" id="cta-copiar">Copiar el mensaje para coordinar</button><span class="sub" id="cta-res" aria-live="polite">Mándenlo por WhatsApp a RecoverAI.</span></div>
+   <p class="sub" style="margin-top:12px">RecoverAI · automatizaciones con IA para negocios</p></div>
+ </section>
+
+ <section class="view" id="v-consultas" hidden>
+  <div class="card wa">
+   <div><label for="pegar"><b>Pegá un mensaje de WhatsApp</b></label>
+   <textarea id="pegar">Hola, quiero consultar por una compraventa o inversión inmobiliaria (Pack Inmuebles e Inversiones).</textarea>
+   <div class="res" id="pegar-res" aria-live="polite"></div></div>
+   <button class="btn pri" id="pegar-btn">Detectar pack y agregar</button>
+  </div>
+  <div class="packs" id="packs" role="group" aria-label="Packs"></div>
+  <div class="tablero" id="tablero"></div>
+ </section>
+
+ <section class="view" id="v-clientes" hidden>
+  <div class="grid">
+   <div class="card scroll"><table class="stack"><thead><tr><th>Cliente</th><th>Tipo</th><th>Grupo DGI</th><th>Responsable</th><th>Este mes</th></tr></thead><tbody id="cli-tabla"></tbody></table></div>
+   <div class="card" id="cli-ficha"></div>
+  </div>
+ </section>
+
+ <section class="view" id="v-asuntos" hidden>
+  <div class="grid" id="asuntos"></div>
+  <p class="nota">Tocá un paso para cambiar su estado: pendiente, en curso o hecho.</p>
+ </section>
+
+ <section class="view" id="v-vencimientos" hidden>
+  <div class="vtos">
+   <h2>Vencimientos del mes</h2>
+   <div class="sub">Diciembre 2026, por cliente. Tocá un cliente para marcarlo presentado o pagado.</div>
+   <div class="filtros" id="filtros" role="group" aria-label="Filtrar por responsable"></div>
+   <ul class="lista" id="vtos-mes"></ul>
+  </div>
+  <p class="nota">En el CRM real, un contador carga cada año el calendario oficial de DGI y BPS, y otro lo revisa antes de que genere nada. Los plazos de cooperativas, certificados, ITP y beneficiario final salen de reglas con su fuente.</p>
+ </section>
+
+ <section class="view" id="v-agenda" hidden>
+  <div class="card"><h2>Semana del 14 al 20 de diciembre</h2><div id="agenda"></div></div>
+ </section>
+
+ <section class="view" id="v-documentos" hidden>
+  <div class="card">
+   <label for="buscar"><b>Buscar en nombre, cliente o texto de adentro</b></label>
+   <input type="search" id="buscar" placeholder="Probá: padrón, asamblea, software">
+   <div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>Documento</th><th>Tipo</th><th>Cliente o asunto</th><th>Fecha</th></tr></thead><tbody id="docs"></tbody></table></div>
+  </div>
+ </section>
+
+ <section class="view" id="v-diligencia" hidden>
+  <div class="grid" id="dd"></div>
+  <p class="nota">Solo la ven los socios y quien el estudio habilite. No se puede borrar antes de "conservar hasta": la ley pide guardarla al menos 5 años (desde qué fecha lo confirma el estudio).</p>
+ </section>
+
+ <section class="view" id="v-instagram" hidden>
+  <p class="ejemplo">Números de ejemplo. El nombre de la cuenta, los 59 seguidores y los temas de los posteos son los reales del 16/12/2026. En el CRM real, los números llegan solos desde Instagram.</p>
+  <div class="cifras" id="ig-cifras"></div>
+  <div class="grid">
+   <div class="card" style="grid-column:1/-1">
+    <div class="cabeza"><h2>Su posteo de diciembre, armado por el CRM</h2><button class="btn pri" id="ig-aprobar">Aprobar el borrador</button></div>
+    <p class="sub">Sale de las fechas que el CRM ya tiene cargadas para sus clientes. Nada se publica solo: lo publica el estudio.</p>
+    <div class="vtos" style="margin-top:12px"><h2>Vencimientos del mes</h2><div class="sub">Agenda · diciembre 2026</div><ul class="lista" id="ig-borrador" style="margin-top:8px"></ul></div>
+   </div>
+   <div class="card scroll"><h2>Posteos de los últimos 30 días</h2><table class="stack"><thead><tr><th>Posteo</th><th>Alcance</th><th>Guardados</th><th>Consultas</th></tr></thead><tbody id="ig-posts"></tbody></table></div>
+   <div class="card"><h2>Qué hacer</h2><ul class="lista" id="ig-ideas"></ul></div>
+  </div>
+ </section>
+
+ <section class="view" id="v-embudo" hidden>
+  <p class="ejemplo">Números de ejemplo. En el CRM real, cada etapa sale de su fuente: Meta Ads, Instagram, Google Search Console y las consultas y clientes del propio CRM.</p>
+  <div class="grid">
+   <div class="card"><div class="cabeza"><h2>De la impresión al cliente</h2><div class="filtros" id="emb-per" role="group" aria-label="Período"></div></div><div class="barras" id="emb-general"></div></div>
+   <div class="card"><h2>Por pack: consultas y clientes</h2><div class="barras" id="emb-packs"></div></div>
+   <div class="card"><h2>De dónde vienen las consultas</h2><div class="barras" id="emb-origen"></div></div>
+  </div>
+ </section>
+
+ <section class="view" id="v-meta-ads" hidden>
+  <p class="ejemplo">Anuncios y números de ejemplo, últimos 7 días, en pesos. Hoy el estudio no tiene anuncios en la Biblioteca de anuncios de Meta. En el CRM real, los números llegan solos y cada cambio queda anotado.</p>
+  <div class="grid">
+   <div class="card scroll" style="grid-column:1/-1"><h2>Anuncios, del que mejor rinde al que peor</h2><table class="stack ancha"><thead><tr><th>Anuncio</th><th>Pack</th><th>Gasto</th><th>Conversaciones</th><th>Costo por conversación</th><th>Consultas</th><th>Clientes</th></tr></thead><tbody id="ads-tabla"></tbody></table></div>
+   <div class="card"><h2>Ajustes que propone</h2><div id="ads-prop"></div><p class="nota" id="ads-log"></p></div>
+   <div class="card"><h2>Regla</h2><ul class="lista">
+    <li><div class="txt"><b>Ganador</b><span class="sub">Costo por conversación al menos 20% menor que el promedio, con 10 o más conversaciones en 7 días.</span></div></li>
+    <li><div class="txt"><b>Qué hace con el ganador</b><span class="sub">Sube 20% el presupuesto diario, como mucho cada 3 días, sin tocar el público.</span></div></li>
+    <li><div class="txt"><b>Qué hace con el que no rinde</b><span class="sub">Propone pausarlo si gastó más de $ 1.000 en 7 días sin ninguna consulta en el CRM.</span></div></li>
+    <li><div class="txt"><b>Quién aprueba</b><span class="sub">Un socio, con un toque. Nada se aplica solo. Regla de ejemplo: la decide el estudio.</span></div></li>
+   </ul></div>
+   <div class="card"><h2>Variantes para probar del ganador</h2><ul class="lista" id="ads-var"></ul></div>
+  </div>
+ </section>
+
+ <section class="view" id="v-seo" hidden>
+  <p class="ejemplo">Datos de ejemplo y competidores ficticios. Solo las mejoras marcadas "visto en su web" son reales (16/12/2026). En el CRM real, los clics y las posiciones llegan solos desde Google Search Console.</p>
+  <div class="cifras" id="seo-cifras"></div>
+  <div class="grid">
+   <div class="card" style="grid-column:1/-1">
+    <div class="cabeza"><h2>Lena contra sitios parecidos</h2><div class="filtros" id="seo-compsel" role="group" aria-label="Elegir competidor"></div></div>
+    <p class="sub" id="seo-resumen"></p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Qué se compara</th><th>Lena</th><th id="seo-compth">Competidor</th><th>Resultado</th></tr></thead><tbody id="seo-comp"></tbody></table></div>
+   </div>
+   <div class="card"><h2>Búsquedas objetivo</h2><div class="filtros" id="seo-packs" role="group" aria-label="Filtrar por pack"></div><ul class="lista-kw" id="seo-pal"></ul></div>
+   <div class="card" id="seo-det"></div>
+   <div class="card"><h2>Mejoras de la web</h2><ul class="pasos" id="seo-tareas"></ul><p class="nota">Tocá una mejora para cambiar su estado.</p></div>
+   <div class="card"><h2>Plan de contenidos, 3 meses</h2><ul class="pasos" id="seo-plan"></ul><p class="nota">Tocá un contenido para marcarlo publicado.</p></div>
+  </div>
+ </section>
+
+ <section class="view" id="v-mas" hidden>
+  <div class="grid">
+   <div class="card"><h2>Calendario oficial</h2><ul class="lista">
+    <li><div class="txt"><b>Diciembre 2026</b><span class="sub">Cargado por Contador A, revisado por Contadora B</span></div><span class="tag">Revisado</span></li>
+    <li><div class="txt"><b>DGI 2027</b><span class="sub">Publicado el 11/12 (Res. 2716/026). Falta cargarlo y que lo revise otra persona</span></div><span class="tag rojo">Por cargar</span></li>
+   </ul></div>
+   <div class="card"><h2>Registro de accesos</h2><ul class="lista" id="registro"></ul></div>
+   <div class="card"><h2>Seguridad</h2><ul class="lista">
+    <li><div class="txt"><b>Verificación en dos pasos</b><span class="sub">Obligatoria para todos los usuarios</span></div></li>
+    <li><div class="txt"><b>Datos en la Unión Europea</b><span class="sub">Copias en un disco de la oficina, en Uruguay</span></div></li>
+    <li><div class="txt"><b>Avisos sin datos del caso</b><span class="sub">"Tenés 3 vencimientos mañana" y el enlace al sistema</span></div></li>
+   </ul></div>
+  </div>
+ </section>
+<p class="demo pie-demo">Demo de RecoverAI con datos inventados, fechada el miércoles 16/12/2026.</p>
+</main>
+</div>
+
+<div id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlg-t">
+ <div class="card">
+  <h2 id="dlg-t">Marcar como cumplido</h2>
+  <p class="sub" id="dlg-q"></p>
+  <label for="dlg-quien">Quién lo hizo</label>
+  <input type="text" id="dlg-quien" value="Contadora B">
+  <label for="dlg-nota">Comprobante o nota (opcional)</label>
+  <input type="text" id="dlg-nota" placeholder="Número de transacción, archivo, etc.">
+  <div class="acc"><button class="btn" id="dlg-no">Cancelar</button><button class="btn pri" id="dlg-si">Marcar cumplido</button></div>
+ </div>
+</div>
+
+<script>
+{
+const HOY = new Date(2026, 11, 16);
+const DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+const EQ = {A: 'Contador A', B: 'Contadora B', E: 'Escribana', J: 'Abogada'};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const fecha = (a, m, d) => new Date(a, m - 1, d);
+const dd = f => String(f.getDate()).padStart(2, '0') + '/' + String(f.getMonth() + 1).padStart(2, '0');
+const faltan = f => Math.round((f - HOY) / 864e5);
+
+const EQC = {A: 'Cr. A', B: 'Cra. B', E: 'Esc.', J: 'Abog.'};
+const CORTO = {horneros: 'Los Horneros', surverde: 'Sur Verde', rioclaro: 'Río Claro', atlantida: 'Atlántida', kapa: 'Kapa', pereira: 'A. Pereira', lima: 'J. Lima', castro: 'M. Castro', gomez: 'L. Gómez'};
+const CLI = {
+ horneros: {n: 'Cooperativa de Trabajo Los Horneros', t: 'Cooperativa de trabajo', g: 'NO CEDE', r: 'B', ob: ['Sueldos y aguinaldo', 'Aportes BPS', 'DGI NO CEDE', 'Asamblea y estados contables', 'Declaración INACOOP', 'Certificado común BPS']},
+ surverde: {n: 'Cooperativa Social Sur Verde', t: 'Cooperativa social', g: 'NO CEDE', r: 'B', ob: ['Sueldos y aguinaldo', 'Aportes BPS', 'DGI NO CEDE', 'Visación de la AIN', 'Certificado de regularidad']},
+ rioclaro: {n: 'Panadería Río Claro', t: 'Unipersonal', g: 'IVA mínimo', r: 'A', ob: ['IVA mínimo', 'Aportes BPS', 'Sueldos y aguinaldo']},
+ atlantida: {n: 'Distribuidora Atlántida S.A.', t: 'Sociedad anónima', g: 'CEDE', r: 'A', ob: ['DGI CEDE', 'Impuesto al Patrimonio', 'Aportes BPS', 'Sueldos y aguinaldo', 'Declaración anual 1050']},
+ kapa: {n: 'Inversiones Kapa S.A.S.', t: 'Sociedad con socios del exterior', g: 'NO CEDE', r: 'A', ob: ['Beneficiario final ante el BCU', 'DGI NO CEDE', 'Representación local']},
+ pereira: {n: 'Ana Pereira', t: 'Persona física', g: 'IRPF', r: 'E', ob: ['IRPF en cuotas']},
+ lima: {n: 'Jorge Lima', t: 'Persona física', g: '-', r: 'E', ob: []},
+ castro: {n: 'Martina Castro', t: 'Persona física', g: '-', r: 'E', ob: []},
+ gomez: {n: 'Lucía Gómez', t: 'Persona física', g: '-', r: 'J', ob: []}
+};
+
+const VTOS = [
+ {id: 'agu', f: fecha(2026, 12, 18), o: 'Aguinaldo', d: 'Pagar el viernes 18 · vence el domingo 20', c: ['horneros', 'surverde', 'rioclaro', 'atlantida'], fu: 'posteo del estudio', post: [fecha(2026, 12, 20), 'Sector privado (cae domingo: pagalo antes)']},
+ {id: 'bps', f: fecha(2026, 12, 21), o: 'Aportes BPS', d: 'Actividad de noviembre', c: ['horneros', 'surverde', 'rioclaro', 'atlantida'], fu: 'posteo del estudio'},
+ {id: 'ivam', f: fecha(2026, 12, 21), o: 'IVA mínimo', d: 'Período noviembre', c: ['rioclaro'], fu: 'posteo del estudio'},
+ {id: 'cede', f: fecha(2026, 12, 22), o: 'DGI: contribuyentes CEDE', d: 'Incluye Grandes Contribuyentes', c: ['atlantida'], fu: 'posteo del estudio'},
+ {id: 'ip', f: fecha(2026, 12, 22), o: 'Impuesto al Patrimonio', d: 'Tercer anticipo del año 2026', c: ['atlantida'], fu: 'posteo del estudio'},
+ {id: 'itp', f: fecha(2026, 12, 22), o: 'ITP de la compraventa Malvín', d: '15 días corridos desde la escritura del 07/12', c: ['pereira', 'lima'], fu: 'regla del asunto'},
+ {id: 'jui', f: fecha(2026, 12, 23), o: 'Escrito en el juicio de alimentos', d: 'Cargado a mano por la abogada. Asunto reservado', c: ['gomez'], fu: 'carga manual'},
+ {id: 'nocede', f: fecha(2026, 12, 28), o: 'DGI: contribuyentes NO CEDE', d: 'Todos los dígitos de RUT', c: ['horneros', 'surverde', 'kapa'], fu: 'posteo del estudio'},
+ {id: 'ain', f: fecha(2026, 12, 30), o: 'Pedir la visación de la AIN', d: '30 días desde la asamblea del 30/11', c: ['surverde'], fu: 'regla de cooperativas'},
+ {id: 'irpf', f: fecha(2026, 12, 30), o: 'IRPF e IASS', d: '5.ª cuota del saldo 2025, si paga en cuotas', c: ['pereira'], fu: 'posteo del estudio', post: [fecha(2026, 12, 30), '5.ª cuota del saldo 2025, si pagás en cuotas']}
+];
+const PROX = [
+ {f: fecha(2027, 1, 5), o: 'Vence el certificado común de BPS', d: 'Cooperativa de Trabajo Los Horneros. Se puede renovar desde el 26/12'},
+ {f: fecha(2027, 1, 12), o: 'Beneficiario final ante el BCU', d: 'Inversiones Kapa S.A.S. 90 días desde la constitución del 14/10, porque los socios no son residentes'},
+ {f: fecha(2027, 2, 12), o: 'Subsanar la inscripción observada', d: 'Compraventa Pocitos (Martina Castro). 150 días desde la observación del 15/09'}
+];
+
+const AGENDA = [
+ {f: fecha(2026, 12, 17), h: '10:30', t: 'Audiencia de conciliación en el MTSS', a: 'Reclamo laboral, Distribuidora Atlántida', r: 'J'},
+ {f: fecha(2026, 12, 17), h: '16:00', t: 'Videollamada, pack Desembarco', a: 'Inversor de España, SAS de software', r: 'A'},
+ {f: fecha(2026, 12, 18), h: '11:00', t: 'Firma de escritura', a: 'Compraventa Carrasco', r: 'E'},
+ {f: fecha(2026, 12, 18), h: '15:00', t: 'Diagnóstico gratuito', a: 'Cooperativa Social Mano Amiga', r: 'B'},
+ {f: fecha(2026, 12, 21), h: '09:30', t: 'Reunión mensual', a: 'Cooperativa de Trabajo Los Horneros', r: 'B'}
+];
+
+const PACKS = {
+ coop: {n: 'Cooperativas', e: ['Consulta', 'Diagnóstico agendado', 'Diagnóstico hecho', 'Plan de trabajo enviado', 'Cliente con abono'], k: /pack cooperativa/i},
+ inm: {n: 'Inmuebles e Inversiones', e: ['Consulta', 'Revisión de documentación', 'Estudio de títulos', 'Presupuesto aceptado', 'Pasa a carpeta notarial'], k: /pack inmuebles/i},
+ ext: {n: 'Desembarco Uruguay', e: ['Consulta', 'Videollamada', 'Propuesta enviada', 'Aceptó', 'Pasa a sociedad'], k: /pack desembarco/i},
+ otra: {n: 'Otras consultas', e: ['Consulta', 'Propuesta', 'Aceptó'], k: null}
+};
+const CONS0 = [
+ {id: 'c1', p: 'coop', e: 0, n: 'Cooperativa de Trabajo Nuevo Rumbo', o: 'WhatsApp, ayer', esp: true},
+ {id: 'c2', p: 'coop', e: 1, n: 'Cooperativa Social Mano Amiga', o: 'Recomendó Los Horneros. Diagnóstico el vie 18/12'},
+ {id: 'c3', p: 'coop', e: 3, n: 'Cooperativa de Trabajo El Faro', o: 'Instagram. Plan enviado hace 4 días', esp: true},
+ {id: 'c4', p: 'inm', e: 1, n: 'Venta de casa en Shangrilá, Diego Ferreira', o: 'WhatsApp, hace 2 días'},
+ {id: 'c5', p: 'inm', e: 2, n: 'Compra en Cordón, Laura Sosa', o: 'Google. Títulos en revisión'},
+ {id: 'c6', p: 'ext', e: 1, n: 'SAS de software, inversor de España', o: 'WhatsApp. Videollamada el jue 17/12'},
+ {id: 'c7', p: 'ext', e: 2, n: 'Sucursal de una empresa argentina', o: 'LinkedIn. Propuesta enviada el 11/12'},
+ {id: 'c8', p: 'otra', e: 0, n: 'Consulta por divorcio', o: 'Teléfono, hoy. Revisar conflicto de intereses', esp: true},
+ {id: 'c9', p: 'otra', e: 1, n: 'Cambio de autoridades de una SRL', o: 'Recomendación'}
+];
+
+const ASU = [
+ {id: 'a1', n: 'Compraventa Malvín', t: 'Notarial', c: 'Ana Pereira vende, Jorge Lima compra', r: 'E', p: [['Consulta y documentación', 2], ['Estudio de títulos', 2], ['Certificados registrales, BPS y DGI', 2], ['Debida diligencia', 2], ['Escritura, el 07/12', 2], ['ITP, vence el 22/12', 1], ['Inscripción en el Registro', 0]]},
+ {id: 'a2', n: 'Constitución de Inversiones Kapa S.A.S.', t: 'Societario, pack Desembarco', c: 'Socios del exterior', r: 'A', p: [['Videollamada', 2], ['Propuesta con pasos, costos y plazos', 2], ['Debida diligencia', 2], ['Constitución, el 14/10', 2], ['Altas en DGI y BPS', 2], ['Beneficiario final ante el BCU, vence el 12/01', 1], ['Cuenta bancaria', 3, 'Trabado: el banco pide una referencia más']]},
+ {id: 'a3', n: 'Abono de diciembre', t: 'Abono mensual', c: 'Cooperativa de Trabajo Los Horneros', r: 'B', p: [['Sueldos de noviembre', 2], ['Aguinaldo, antes del domingo 20', 1], ['Aportes BPS, el 21/12', 0], ['DGI NO CEDE, el 28/12', 0], ['Renovar el certificado común de BPS, desde el 26/12', 0]]},
+ {id: 'a4', n: 'Sucesión de Raúl Méndez', t: 'Sucesión', c: 'Martina Castro', r: 'E', p: [['Consulta y documentos', 2], ['Partida de defunción', 3, 'Trabado: falta la partida'], ['Certificado de presuntos herederos', 0], ['Inventario', 0]]},
+ {id: 'a5', n: 'Reclamo laboral en el MTSS', t: 'Jurídico', c: 'Distribuidora Atlántida S.A.', r: 'J', p: [['Citación recibida', 2], ['Reunión con el cliente', 2], ['Audiencia de conciliación, jue 17/12 10:30', 1], ['Acuerdo o seguimiento', 0]]},
+ {id: 'a6', n: 'Juicio de alimentos', t: 'Jurídico, reservado', c: 'Lucía Gómez', r: 'J', res: true, p: [['Demanda presentada', 2], ['Escrito, vence el 23/12', 1], ['Audiencia', 0]]}
+];
+
+const DOCS = [
+ {n: 'Escritura de compraventa', t: 'Escritura', a: 'Compraventa Malvín', f: '07/12/2026', x: 'comparecen Ana Pereira, vendedora, y Jorge Lima, comprador, respecto del inmueble padrón 41.233'},
+ {n: 'Certificado registral', t: 'Certificado', a: 'Compraventa Malvín', f: '01/12/2026', x: 'no surgen embargos ni interdicciones respecto del padrón 41.233'},
+ {n: 'Estados contables 2025', t: 'Balance', a: 'Cooperativa Social Sur Verde', f: '15/11/2026', x: 'estado de situación patrimonial al 31 de diciembre de 2025'},
+ {n: 'Acta de asamblea ordinaria', t: 'Acta', a: 'Cooperativa Social Sur Verde', f: '30/11/2026', x: 'la asamblea aprueba los estados contables del ejercicio 2025'},
+ {n: 'Estatuto social', t: 'Estatuto', a: 'Inversiones Kapa S.A.S.', f: '14/10/2026', x: 'el objeto de la sociedad será el desarrollo y la venta de software'},
+ {n: 'Recibos de sueldo de noviembre', t: 'Recibos', a: 'Cooperativa de Trabajo Los Horneros', f: '05/12/2026', x: 'liquidación de haberes del mes de noviembre'},
+ {n: 'Certificado común de BPS', t: 'Certificado', a: 'Cooperativa de Trabajo Los Horneros', f: '09/07/2026', x: 'vigencia de 180 días a partir de su emisión'},
+ {n: 'Citación a audiencia de conciliación', t: 'Citación', a: 'Reclamo laboral en el MTSS', f: '02/12/2026', x: 'se cita a las partes para el día 17 de diciembre a la hora 10:30'}
+];
+
+const DD = [
+ {n: 'Jorge Lima', op: 'Compraventa Malvín, comprador', ni: 'Normal', ri: 'Bajo', fu: 'Persona física residente. Paga con un préstamo hipotecario bancario documentado.', pep: 'No', bf: 'No corresponde', docs: 'Cédula, constancia del préstamo, consulta de listas', h: '07/12/2031'},
+ {n: 'Inversiones Kapa S.A.S.', op: 'Constitución, pack Desembarco', ni: 'Intensificada', ri: 'Medio', fu: 'Socios no residentes. Los fondos llegan por transferencia del exterior, documentada.', pep: 'No', bf: 'Dos socios con 50% cada uno', docs: 'Pasaportes, declaración de beneficiario final, constancia de la transferencia', h: '14/10/2031'}
+];
+
+const REG = [
+ '16/12 09:12, Escribana abrió "Escritura de compraventa"',
+ '16/12 08:47, Contadora B marcó "Sueldos de noviembre" como hecho',
+ '15/12 18:03, Contador A descargó "Estatuto social"',
+ '15/12 17:40, Abogada abrió el asunto reservado "Juicio de alimentos"'
+];
+
+let S = {hechos: {}, cons: null, pasos: {}, pack: 'coop', resp: 'todos', cli: 'horneros', q: ''};
+let pendiente = null;
+
+const $ = id => document.getElementById(id);
+const conss = () => S.cons || CONS0;
+const hecho = (v, c) => !!S.hechos[v + ':' + c];
+const paso = (a, i) => (a.id + ':' + i) in S.pasos ? S.pasos[a.id + ':' + i] : a.p[i][1];
+
+function diaHTML(f, urg) {
+ return '<div class="dia' + (urg ? ' urg' : '') + '"><strong>' + f.getDate() + '</strong><small>' + DIAS[f.getDay()] + '</small></div>';
+}
+function chips(v) {
+ return '<div class="chips">' + v.c.map(c => '<button class="chip' + (hecho(v.id, c) ? ' hecho' : '') + '" data-v="' + v.id + '" data-c="' + c + '" aria-pressed="' + hecho(v.id, c) + '">' + esc(CORTO[c]) + ' · ' + EQC[CLI[c].r] + '</button>').join('') + '</div>';
+}
+function pendientes7() {
+ return VTOS.filter(v => faltan(v.f) >= 0 && faltan(v.f) <= 7).flatMap(v => v.c.filter(c => !hecho(v.id, c)).map(c => ({v, c})));
+}
+
+function hoy() {
+ const p7 = pendientes7();
+ const urg = p7.filter(x => faltan(x.v.f) <= 2).length;
+ const trab = ASU.flatMap(a => a.p.map((x, i) => ({a, x, i})).filter(o => paso(o.a, o.i) === 3));
+ const esp = conss().filter(c => c.esp);
+ $('cifras').innerHTML =
+  '<div class="cifra urg">' + urg + '<span>urgentes, en 2 días o menos</span></div>' +
+  '<div class="cifra">' + p7.length + '<span>vencimientos esta semana</span></div>' +
+  '<div class="cifra">' + trab.length + '<span>trámites trabados</span></div>' +
+  '<div class="cifra">' + esp.length + '<span>consultas sin responder</span></div>';
+ $('n-hoy').textContent = urg ? String(urg) : '';
+ const grupos = VTOS.filter(v => faltan(v.f) >= 0 && faltan(v.f) <= 7 && v.c.some(c => !hecho(v.id, c)));
+ $('hoy-ver').textContent = 'Ver los ' + p7.length + ' de la semana';
+ $('hoy-ver').hidden = !p7.length;
+ $('hoy-vtos').innerHTML = grupos.length ? grupos.slice(0, 3).map(v => '<li class="v">' + diaHTML(v.f, faltan(v.f) <= 2) + '<div class="txt"><b>' + esc(v.o) + '</b><span class="sub">' + esc(v.d) + '</span>' + chips(v) + '</div></li>').join('') : '<li>Nada pendiente esta semana.</li>';
+ const ag = AGENDA.filter(e => faltan(e.f) >= 0 && faltan(e.f) <= 1);
+ $('hoy-agenda').innerHTML = ag.length ? ag.map(evHTML).join('') : '<p class="sub">Sin eventos.</p>';
+ $('hoy-trabados').innerHTML = trab.length ? trab.map(o => '<li><div class="txt"><b>' + esc(o.a.n) + '</b><span class="sub">' + esc(o.x[2] || o.x[0]) + '</span></div></li>').join('') : '<li>Nada trabado.</li>';
+ $('hoy-consultas').innerHTML = esp.length ? esp.map(c => '<li><div class="txt"><b>' + esc(c.n) + '</b><span class="sub">' + esc(PACKS[c.p].n) + '. ' + esc(c.o) + '</span></div></li>').join('') : '<li>Todas respondidas.</li>';
+}
+
+function evHTML(e) {
+ return '<div class="ev"><time>' + DIAS[e.f.getDay()] + ' ' + dd(e.f) + ' · ' + e.h + '</time><div><b>' + esc(e.t) + '</b><div class="sub">' + esc(e.a) + ' · ' + EQ[e.r] + '</div></div></div>';
+}
+
+function consultas() {
+ $('packs').innerHTML = Object.entries(PACKS).map(([k, p]) => '<button class="btn' + (S.pack === k ? ' pri' : '') + '" data-pack="' + k + '" aria-pressed="' + (S.pack === k) + '">' + esc(p.n) + ' (' + conss().filter(c => c.p === k).length + ')</button>').join('');
+ const p = PACKS[S.pack];
+ $('tablero').innerHTML = p.e.map((et, i) => '<div class="col"><h3>' + esc(et) + '</h3>' + conss().filter(c => c.p === S.pack && c.e === i).map(c => '<div class="cc"><b>' + esc(c.n) + '</b><div class="sub">' + esc(c.o) + '</div>' + (c.esp ? '<span class="tag rojo">Sin responder</span>' : '') + '<div class="mov"><button data-m="-1" data-id="' + c.id + '" aria-label="Volver a la etapa anterior"' + (i === 0 ? ' disabled' : '') + '>&larr;</button><button data-m="1" data-id="' + c.id + '" aria-label="Pasar a la etapa siguiente"' + (i === p.e.length - 1 ? ' disabled' : '') + '>&rarr;</button></div></div>').join('') + '</div>').join('');
+}
+
+function clientes() {
+ $('cli-tabla').innerHTML = Object.entries(CLI).map(([k, c]) => {
+  const n = VTOS.filter(v => v.c.includes(k) && !hecho(v.id, k)).length;
+  return '<tr' + (S.cli === k ? ' class="sel"' : '') + '><td><button data-cli="' + k + '">' + esc(c.n) + '</button></td><td>' + esc(c.t) + '</td><td>' + esc(c.g) + '</td><td>' + EQ[c.r] + '</td><td>' + (n ? n + ' pendientes' : 'Al día') + '</td></tr>';
+ }).join('');
+ const c = CLI[S.cli];
+ const vs = VTOS.filter(v => v.c.includes(S.cli));
+ $('cli-ficha').innerHTML = '<h2>' + esc(c.n) + '</h2><div class="sub">' + esc(c.t) + ' · Grupo DGI: ' + esc(c.g) + ' · Responsable: ' + EQ[c.r] + '</div>' +
+  '<h3 style="margin:16px 0 8px;font-size:16px">Lo que lleva el estudio</h3>' + (c.ob.length ? '<div class="chips">' + c.ob.map(o => '<span class="tag">' + esc(o) + '</span>').join('') + '</div>' : '<p class="sub">Sin obligaciones mensuales.</p>') +
+  '<h3 style="margin:16px 0 8px;font-size:16px">Vencimientos de diciembre</h3><ul class="lista">' + (vs.length ? vs.map(v => '<li>' + diaHTML(v.f, faltan(v.f) <= 2 && !hecho(v.id, S.cli)) + '<div class="txt"><b>' + esc(v.o) + '</b><span class="sub">' + (hecho(v.id, S.cli) ? 'Cumplido. ' + esc(S.hechos[v.id + ':' + S.cli].q) : esc(v.d)) + '</span></div></li>').join('') : '<li>Ninguno.</li>') + '</ul>';
+}
+
+function asuntos() {
+ const E = ['Pendiente', 'En curso', 'Hecho', 'Trabado'];
+ $('asuntos').innerHTML = ASU.map(a => '<div class="card"><h2>' + esc(a.n) + '</h2><div class="sub">' + esc(a.t) + ' · ' + esc(a.c) + ' · ' + EQ[a.r] + '</div>' + (a.res ? '<div class="candado">Reservado: lo ven la abogada y los socios</div>' : '') +
+  '<ul class="pasos">' + a.p.map((x, i) => { const e = paso(a, i); return '<li><button class="e' + e + '" data-a="' + a.id + '" data-i="' + i + '" aria-label="' + esc(x[0]) + ': ' + E[e] + '"><span class="m">' + (e === 2 ? '&#10003;' : e === 3 ? '!' : '') + '</span><span>' + esc(x[0]) + (e === 3 && x[2] ? '<br><small>' + esc(x[2]) + '</small>' : '') + '</span></button></li>'; }).join('') + '</ul></div>').join('');
+}
+
+function vencimientos() {
+ const R = [['todos', 'Todos'], ['A', 'Contador A'], ['B', 'Contadora B'], ['E', 'Escribana'], ['J', 'Abogada']];
+ $('filtros').innerHTML = R.map(([k, n]) => '<button data-resp="' + k + '" aria-pressed="' + (S.resp === k) + '">' + n + '</button>').join('');
+ const vs = VTOS.map(v => ({...v, c: v.c.filter(c => S.resp === 'todos' || CLI[c].r === S.resp)})).filter(v => v.c.length);
+ $('vtos-mes').innerHTML = vs.map(v => '<li class="v">' + diaHTML(v.f, faltan(v.f) <= 2 && v.c.some(c => !hecho(v.id, c))) + '<div class="txt"><b>' + esc(v.o) + '</b><span class="sub">' + esc(v.d) + ' · fuente: ' + esc(v.fu) + '</span>' + chips(v) + '</div></li>').join('') +
+  (S.resp === 'todos' ? PROX.map(v => '<li>' + diaHTML(v.f, false) + '<div class="txt"><b>' + esc(v.o) + ' · ' + dd(v.f) + '/' + v.f.getFullYear() + '</b><span class="sub">' + esc(v.d) + '</span></div></li>').join('') : '');
+}
+
+function agenda() {
+ $('agenda').innerHTML = AGENDA.map(evHTML).join('');
+}
+
+function documentos() {
+ const q = S.q.trim().toLowerCase();
+ const marca = t => { const s = esc(t); if (!q) return s; const i = t.toLowerCase().indexOf(q); return i < 0 ? s : esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length)); };
+ const ds = DOCS.filter(d => !q || (d.n + ' ' + d.a + ' ' + d.x + ' ' + d.t).toLowerCase().includes(q));
+ $('docs').innerHTML = ds.length ? ds.map(d => '<tr><td><b>' + marca(d.n) + '</b><div class="sub">"…' + marca(d.x) + '…"</div></td><td>' + esc(d.t) + '</td><td>' + marca(d.a) + '</td><td>' + d.f + '</td></tr>').join('') : '<tr><td colspan="4">No hay documentos con "' + esc(S.q) + '".</td></tr>';
+}
+
+function diligencia() {
+ $('dd').innerHTML = DD.map(d => '<div class="card"><h2>' + esc(d.n) + '</h2><div class="sub">' + esc(d.op) + '</div><ul class="lista" style="margin-top:8px">' +
+  [['Nivel', d.ni], ['Riesgo', d.ri], ['Fundamento', d.fu], ['Persona políticamente expuesta', d.pep], ['Beneficiario final', d.bf], ['Documentos', d.docs], ['Conservar hasta', d.h + '. No se puede borrar antes']].map(([k, v]) => '<li><div class="txt"><span class="sub">' + k + '</span><b>' + esc(v) + '</b></div></li>').join('') + '</ul></div>').join('');
+}
+
+function mas() {
+ $('registro').innerHTML = REG.map(r => '<li><div class="txt">' + esc(r) + '</div></li>').join('');
+}
+
+const num = n => n.toLocaleString('es-UY');
+const pesos = n => '$ ' + num(Math.round(n));
+
+const IG = {seg: 59, alc: 4120, vis: 310, toq: 46};
+const IGP = [
+ ['Vencimientos del mes, diciembre', 'Carrusel', 1480, 41, 3],
+ ['Checklist de fin de año para empresas', 'Carrusel', 960, 22, 1],
+ ['Aguinaldo de diciembre', 'Imagen', 870, 9, 2],
+ ['Lo que más nos escribieron en 2026', 'Imagen', 640, 5, 0],
+ ['¿Te toca trabajar en las fiestas?', 'Imagen', 520, 3, 1]
+];
+const IGI = [
+ ['Repetir "Vencimientos del mes" todos los meses', 'Es el que más se guarda. El CRM puede armarlo solo con el calendario oficial que ya tiene cargado.'],
+ ['Un botón de WhatsApp por pack en cada posteo', 'Así cada consulta que llega desde Instagram entra al embudo con su origen.'],
+ ['Guía de vencimientos 2027, ahora que DGI publicó el calendario', 'Sirve como posteo y también como artículo del blog para el SEO.']
+];
+function instagram() {
+ $('ig-cifras').innerHTML = [[IG.seg, 'seguidores (dato real al 16/12)'], [num(IG.alc), 'cuentas alcanzadas en 30 días'], [IG.vis, 'visitas al perfil'], [IG.toq, 'toques en WhatsApp o en la web']].map(([n, t]) => '<div class="cifra">' + n + '<span>' + t + '</span></div>').join('');
+ $('ig-posts').innerHTML = IGP.map(p => '<tr><td><b>' + esc(p[0]) + '</b><div class="sub">' + p[1] + '</div></td><td class="num">' + num(p[2]) + '</td><td class="num">' + p[3] + '</td><td class="num">' + p[4] + '</td></tr>').join('');
+ $('ig-borrador').innerHTML = VTOS.filter(v => v.fu === 'posteo del estudio').map(v => { const [f, d] = v.post || [v.f, v.d]; return '<li>' + diaHTML(f, false) + '<div class="txt"><b>' + esc(v.o) + '</b><span class="sub">' + esc(d) + '</span></div></li>'; }).join('');
+ $('ig-aprobar').textContent = S.igok ? 'Aprobado, listo para publicar' : 'Aprobar el borrador';
+ $('ig-aprobar').setAttribute('aria-pressed', String(!!S.igok));
+ $('ig-ideas').innerHTML = IGI.map(i => '<li><div class="txt"><b>' + esc(i[0]) + '</b><span class="sub">' + esc(i[1]) + '</span></div></li>').join('');
+}
+
+function barras(id, filas, log, pie) {
+ const max = Math.max(...filas.map(f => f[1]));
+ $(id).innerHTML = filas.map((f, i) => {
+  const w = log ? Math.max(4, 100 * Math.log10(f[1] + 1) / Math.log10(max + 1)) : Math.max(3, 100 * f[1] / max);
+  const conv = log && i ? '<span class="sub"> · ' + (100 * f[1] / filas[i - 1][1]).toLocaleString('es-UY', {maximumFractionDigits: 1}) + '% de la anterior</span>' : '';
+  return '<div class="fila"><span>' + esc(f[0]) + conv + '</span><div class="barra"><i style="width:' + w.toFixed(1) + '%"></i></div><span class="num">' + num(f[1]) + '</span></div>';
+ }).join('') + (pie ? '<p class="nota">' + pie + '</p>' : '');
+}
+const EMBP = {7: [9100, 310, 24, 15, 6, 2], 30: [38400, 1260, 96, 61, 24, 7], 90: [104000, 3480, 251, 166, 63, 18]};
+const EMBN = ['Impresiones en Meta Ads, Instagram y Google', 'Clics a la web o al WhatsApp', 'Conversaciones de WhatsApp', 'Consultas cargadas en el CRM', 'Diagnósticos, videollamadas o presupuestos', 'Clientes nuevos'];
+function embudo() {
+ const per = S.embp || 30;
+ $('emb-per').innerHTML = [7, 30, 90].map(d => '<button data-embp="' + d + '" aria-pressed="' + (d === per) + '">' + d + ' días</button>').join('');
+ barras('emb-general', EMBN.map((n, i) => [n, EMBP[per][i]]), true, 'Las barras van en escala logarítmica, para que se vean todas las etapas.');
+ barras('emb-packs', [['Cooperativas · 4 clientes', 22], ['Inmuebles e Inversiones · 2 clientes', 18], ['Otras consultas · 1 cliente', 12], ['Desembarco Uruguay · 0 clientes', 9]], false, 'La barra es la cantidad de consultas del pack.');
+ barras('emb-origen', [['Meta Ads', 25], ['Google', 14], ['Recomendación', 13], ['Instagram', 9]], false, 'Consultas del mes según de dónde llegaron.');
+}
+
+const ADS = [
+ {id: 'ad1', n: 'Diagnóstico gratuito para tu cooperativa', p: 'Cooperativas', f: 'Video de 30 s', g: 2100, c: 18, q: 9, cl: 2, pres: 450},
+ {id: 'ad2', n: '¿Comprás o vendés? Estudio de títulos antes de firmar', p: 'Inmuebles', f: 'Carrusel', g: 1900, c: 11, q: 6, cl: 1, pres: 400},
+ {id: 'ad3', n: 'Open your company in Uruguay', p: 'Desembarco', f: 'Imagen en inglés', g: 1600, c: 5, q: 3, cl: 0, pres: 350},
+ {id: 'ad4', n: 'Aguinaldo: te lo calculamos', p: 'Cooperativas', f: 'Imagen', g: 1200, c: 1, q: 0, cl: 0, pres: 250}
+];
+const promedio = () => ADS.reduce((s, a) => s + a.g, 0) / ADS.reduce((s, a) => s + a.c, 0);
+const ganador = a => a.c >= 10 && a.g / a.c <= 0.8 * promedio();
+const flojo = a => a.g > 1000 && a.q === 0;
+function propuestas() {
+ const P = [];
+ ADS.forEach(a => {
+  if (ganador(a)) P.push({id: 'sube-' + a.id, a, t: 'Subir 20% el presupuesto de "' + a.n + '"', d: 'De ' + pesos(a.pres) + ' a ' + pesos(a.pres * 1.2) + ' por día. Costo por conversación ' + pesos(a.g / a.c) + ', contra ' + pesos(promedio()) + ' de promedio, con ' + a.c + ' conversaciones.', hecho: 'Presupuesto subido a ' + pesos(a.pres * 1.2) + ' por día'});
+  if (flojo(a)) P.push({id: 'pausa-' + a.id, a, t: 'Pausar "' + a.n + '"', d: 'Gastó ' + pesos(a.g) + ' en 7 días y no trajo ninguna consulta al CRM.', hecho: 'Pausado'});
+ });
+ return P;
+}
+const pendAds = () => propuestas().filter(p => !(S.ads || {})[p.id]).length;
+function metaAds() {
+ const ads = [...ADS].sort((x, y) => x.g / x.c - y.g / y.c);
+ const res = S.ads || {};
+ $('ads-tabla').innerHTML = ads.map(a => {
+  const prop = propuestas().find(p => p.a === a && res[p.id] === 'si');
+  const tag = prop ? '<span class="tag">' + esc(prop.hecho) + '</span>' : ganador(a) ? '<span class="tag gana">Ganador</span>' : flojo(a) ? '<span class="tag rojo">Para pausar</span>' : a.c < 10 ? '<span class="tag">Juntando datos</span>' : '';
+  return '<tr><td><b>' + esc(a.n) + '</b><div class="sub">' + esc(a.f) + '</div>' + tag + '</td><td>' + esc(a.p) + '</td><td class="num">' + pesos(a.g) + '</td><td class="num">' + a.c + '</td><td class="num">' + pesos(a.g / a.c) + '</td><td class="num">' + a.q + '</td><td class="num">' + a.cl + '</td></tr>';
+ }).join('');
+ const P = propuestas();
+ $('ads-prop').innerHTML = P.map(p => '<div class="prop"><div class="txt"><b>' + esc(p.t) + '</b><span class="sub">' + esc(p.d) + '</span></div>' + (res[p.id] ? '<span class="tag">' + (res[p.id] === 'si' ? 'Aplicado por un socio' : 'Descartado') + '</span>' : '<div class="acc"><button class="btn" data-prop="' + p.id + '" data-acc="no">Descartar</button><button class="btn pri" data-prop="' + p.id + '" data-acc="si">Aplicar</button></div>') + '</div>').join('');
+ $('ads-log').textContent = (S.adslog || []).length ? 'Registro: ' + S.adslog.join(' · ') : 'Cada cambio queda anotado con quién lo aprobó y cuándo.';
+ const g = ADS.find(ganador);
+ $('ads-var').innerHTML = g ? [['Mismo video, otro titular', '"Tu cooperativa al día con DGI y BPS. Diagnóstico sin costo."'], ['Carrusel con el mismo mensaje', '"3 vencimientos que una cooperativa no puede pasar por alto", con el botón de WhatsApp del pack.']].map(v => '<li><div class="txt"><b>' + esc(v[0]) + '</b><span class="sub">' + esc(v[1]) + '</span></div></li>').join('') + '<li><div class="txt"><span class="sub">Variantes del ganador: "' + esc(g.n) + '". Se prueban con poco presupuesto y la regla elige.</span></div></li>' : '<li>Todavía no hay ganador.</li>';
+}
+
+const SEOC = [['214', 'clics desde Google en 30 días'], ['9.800', 'veces que apareció en Google'], ['18,4', 'posición media'], ['14', 'consultas que llegaron desde Google']];
+const COMPN = {A: 'Competidor A, estudio contable con blog activo', B: 'Competidor B, escribanía de barrio', C: 'Competidor C, consultora para extranjeros'};
+const SEOCOMP = [
+ {q: 'Páginas por servicio', l: 'Sí, con textos cortos', A: ['Sí, completas', -1], B: ['Pocas', 1], C: ['Sí, completas', -1]},
+ {q: 'Artículos en el blog en 2026', l: '4', A: ['22', -1], B: ['0', 1], C: ['9', -1]},
+ {q: 'Página en inglés para extranjeros', l: 'No', A: ['No', 0], B: ['No', 0], C: ['Sí', -1]},
+ {q: 'Ficha de Google con reseñas', l: 'Sí', A: ['Sí, muchas', -1], B: ['Sí', 0], C: ['No', 1]},
+ {q: 'Preguntas frecuentes por servicio', l: 'No', A: ['Sí', -1], B: ['No', 0], C: ['Sí', -1]},
+ {q: 'Botón de WhatsApp por servicio', l: 'Sí', A: ['No', 1], B: ['Sí', 0], C: ['No', 1]}
+];
+const SEOPAL = [
+ {k: 'estudio contable jurídico notarial Montevideo', p: 'General', pos: 6, pag: 'Inicio', h: [9, 8, 8, 7, 6, 6], a: 'Mantenerla: sumar reseñas y el barrio en el título de la página.'},
+ {k: 'contador para cooperativas de trabajo', p: 'Cooperativas', pos: 23, pag: '/cooperativas', h: [35, 33, 30, 27, 25, 23], a: 'Sumar preguntas frecuentes y el artículo "Cómo armar una cooperativa de trabajo".'},
+ {k: 'liquidación de sueldos cooperativas', p: 'Cooperativas', pos: 31, pag: '/cooperativas', h: [44, 40, 38, 35, 33, 31], a: 'Una sección propia de sueldos y aportes dentro de la página del pack.'},
+ {k: 'estudio de títulos', p: 'Inmuebles', pos: 28, pag: '/inmuebles-e-inversiones', h: [30, 31, 29, 29, 28, 28], a: 'Artículo "Qué revisa un estudio de títulos antes de comprar", enlazado desde el pack.'},
+ {k: 'escribano compraventa Montevideo', p: 'Inmuebles', pos: 41, pag: '/inmuebles-e-inversiones', h: [50, 48, 47, 45, 43, 41], a: 'Poner "escribano" y "Montevideo" en el título y pedir reseñas al cerrar cada compraventa.'},
+ {k: 'abrir empresa en Uruguay siendo extranjero', p: 'Desembarco', pos: 37, pag: '/desde-el-exterior', h: [45, 44, 41, 40, 38, 37], a: 'Una guía paso a paso del trámite, con los plazos que el estudio confirme.'},
+ {k: 'open a company in Uruguay', p: 'Desembarco', pos: null, pag: 'Falta la página en inglés', h: [], a: 'Crear la página en inglés del pack Desembarco: hoy no aparece.'}
+];
+const SEOTAREAS = [
+ ['Título y descripción propios en cada página', 0],
+ ['Completar la página de Inmobiliaria, hoy sin texto (visto en su web)', 0],
+ ['Usar un solo dominio en todos lados: Instagram enlaza a estudiolena.com.uy, que redirige a estudiolena.com (visto en su web)', 0],
+ ['Página en inglés para Desembarco Uruguay', 0],
+ ['Preguntas frecuentes en cada pack', 0],
+ ['Pedir una reseña en Google al cerrar cada trámite', 1]
+];
+const SEOPLAN = [
+ ['Enero', 'Vencimientos de DGI y BPS 2027, mes por mes', 'General', 'Artículo y posteo, con el calendario que DGI publicó el 11/12'],
+ ['Enero', 'Cómo armar una cooperativa de trabajo, paso a paso', 'Cooperativas', 'Para "contador para cooperativas de trabajo"'],
+ ['Febrero', 'Qué revisa un estudio de títulos antes de comprar', 'Inmuebles', 'Para "estudio de títulos"'],
+ ['Febrero', 'Qué impuestos tiene una compraventa y quién los paga', 'Inmuebles', 'Para "escribano compraventa Montevideo"'],
+ ['Marzo', 'How to open a company in Uruguay', 'Desembarco', 'Primera página en inglés'],
+ ['Marzo', 'Aguinaldo y licencia en cooperativas', 'Cooperativas', 'Reusa el posteo de diciembre']
+];
+const VEREDICTO = {1: ['Lena va adelante', 'verde'], 0: ['Parejo', ''], '-1': ['Lena va atrás', 'rojo']};
+function seo() {
+ const c = S.seoc || 'A', pk = S.seop || 'Todos';
+ $('seo-cifras').innerHTML = SEOC.map(([n, x]) => '<div class="cifra">' + n + '<span>' + x + '</span></div>').join('');
+ $('seo-compsel').innerHTML = Object.keys(COMPN).map(k => '<button data-seoc="' + k + '" aria-pressed="' + (k === c) + '">Competidor ' + k + '</button>').join('');
+ $('seo-compth').textContent = 'Competidor ' + c;
+ const v = SEOCOMP.map(r => r[c][1]);
+ $('seo-resumen').textContent = COMPN[c] + '. Lena va adelante en ' + v.filter(x => x === 1).length + ', atrás en ' + v.filter(x => x === -1).length + ' y pareja en ' + v.filter(x => x === 0).length + '.';
+ $('seo-comp').innerHTML = SEOCOMP.map(r => { const [txt, cls] = VEREDICTO[r[c][1]]; return '<tr><td><b>' + esc(r.q) + '</b></td><td>' + esc(r.l) + '</td><td>' + esc(r[c][0]) + '</td><td><span class="tag ' + cls + '">' + txt + '</span></td></tr>'; }).join('');
+ const packs = ['Todos', 'General', 'Cooperativas', 'Inmuebles', 'Desembarco'];
+ $('seo-packs').innerHTML = packs.map(x => '<button data-seop="' + x + '" aria-pressed="' + (x === pk) + '">' + x + '</button>').join('');
+ const lista = SEOPAL.map((r, i) => ({...r, i})).filter(r => pk === 'Todos' || r.p === pk);
+ const sel = SEOPAL[S.seok ?? 1] && (pk === 'Todos' || SEOPAL[S.seok ?? 1].p === pk) ? (S.seok ?? 1) : (lista[0] ? lista[0].i : null);
+ $('seo-pal').innerHTML = lista.map(r => '<li><button class="kw" data-seok="' + r.i + '" aria-pressed="' + (r.i === sel) + '"><span>' + esc(r.k) + '<span class="sub"> · ' + esc(r.p) + '</span></span><span class="pos">' + (r.pos ? 'Posición ' + r.pos : 'No aparece') + '</span></button></li>').join('');
+ const d = SEOPAL[sel];
+ $('seo-det').innerHTML = d ? '<h2>' + esc(d.k) + '</h2><div class="sub">Pack ' + esc(d.p) + ' · página: ' + esc(d.pag) + '</div>' +
+  (d.h.length ? '<div class="spark" aria-label="Posición en los últimos 6 meses">' + d.h.map(x => '<i style="height:' + Math.max(8, 100 - x * 1.8) + '%" title="Posición ' + x + '"></i>').join('') + '</div><div class="sub">Posición en los últimos 6 meses: de ' + d.h[0] + ' a ' + d.h[d.h.length - 1] + '. Barra más alta, mejor.</div>' : '<p class="sub" style="margin:12px 0">Todavía no aparece en Google para esta búsqueda.</p>') +
+  '<h3 style="margin:16px 0 6px;font-size:16px">Qué hacer</h3><p style="margin:0">' + esc(d.a) + '</p>' : '<p class="sub">Elegí una búsqueda.</p>';
+ const E = ['Pendiente', 'En curso', 'Hecho'];
+ $('seo-tareas').innerHTML = SEOTAREAS.map((x, i) => { const e = (S.seo || {})[i] ?? x[1]; return '<li><button class="e' + e + '" data-seo="' + i + '" aria-label="' + esc(x[0]) + ': ' + E[e] + '"><span class="m">' + (e === 2 ? '&#10003;' : '') + '</span><span>' + esc(x[0]) + '</span></button></li>'; }).join('');
+ $('seo-plan').innerHTML = SEOPLAN.map((r, i) => ({r, i})).filter(o => pk === 'Todos' || o.r[2] === pk).map(({r, i}) => { const pub = (S.seoplan || {})[i]; return '<li><button class="e' + (pub ? 2 : 0) + '" data-seoplan="' + i + '" aria-label="' + esc(r[1]) + (pub ? ': publicado' : ': pendiente') + '"><span class="m">' + (pub ? '&#10003;' : '') + '</span><span><span class="sub">' + esc(r[0]) + ' · ' + esc(r[2]) + '</span><br>' + esc(r[1]) + '<br><span class="sub">' + esc(r[3]) + '</span></span></button></li>'; }).join('');
+}
+
+const VISTAS = {hoy: ['Hoy', hoy], consultas: ['Consultas', consultas], clientes: ['Clientes', clientes], asuntos: ['Asuntos', asuntos], vencimientos: ['Vencimientos', vencimientos], agenda: ['Agenda', agenda], documentos: ['Documentos', documentos], diligencia: ['Debida diligencia', diligencia], instagram: ['Instagram', instagram], embudo: ['Embudo', embudo], 'meta-ads': ['Meta Ads', metaAds], seo: ['SEO', seo], mas: ['Más', mas]};
+
+function mostrar() {
+ const v = VISTAS[location.hash.slice(1)] ? location.hash.slice(1) : 'hoy';
+ for (const k in VISTAS) $('v-' + k).hidden = k !== v;
+ document.querySelectorAll('#menu a').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+ $('titulo').textContent = VISTAS[v][0];
+ VISTAS[v][1]();
+ hoy();
+ $('n-ads').textContent = pendAds() ? String(pendAds()) : '';
+}
+
+function abrir(v, c) {
+ pendiente = {v, c};
+ const vt = VTOS.find(x => x.id === v);
+ $('dlg-q').textContent = vt.o + ' · ' + CLI[c].n;
+ $('dlg-quien').value = EQ[CLI[c].r];
+ $('dlg-nota').value = '';
+ $('dlg').hidden = false;
+ $('dlg-quien').focus();
+}
+function cerrar() { $('dlg').hidden = true; pendiente = null; }
+
+document.addEventListener('click', e => {
+ const t = e.target.closest('button');
+ if (!t) return;
+ if (t.dataset.ir) {
+  const ir = suave => { const d = $(t.dataset.ir); if (d) d.scrollIntoView({behavior: suave && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto', block: 'center'}); };
+  if ($('v-hoy').hidden) { location.hash = 'hoy'; setTimeout(() => ir(false), 120); } else ir(true);
+  return;
+ }
+ if (t.id === 'ig-aprobar') { S.igok = !S.igok; instagram(); return; }
+ if (t.id === 'cta-copiar') {
+  const msg = 'Hola, vimos la demo del CRM y queremos coordinar la reunión';
+  const ok = () => { $('cta-res').textContent = 'Copiado. Mándenlo por WhatsApp a RecoverAI.'; };
+  const no = () => { $('cta-res').textContent = 'No se pudo copiar. El mensaje es: "' + msg + '".'; };
+  try { navigator.clipboard.writeText(msg).then(ok, no); } catch (err) { no(); }
+  return;
+ }
+ if (t.dataset.v && t.dataset.c) {
+  const k = t.dataset.v + ':' + t.dataset.c;
+  if (S.hechos[k]) { delete S.hechos[k]; mostrar(); } else abrir(t.dataset.v, t.dataset.c);
+ } else if (t.dataset.pack) { S.pack = t.dataset.pack; consultas(); }
+ else if (t.dataset.m) {
+  const cs = conss().map(c => ({...c}));
+  const c = cs.find(x => x.id === t.dataset.id);
+  c.e = Math.max(0, Math.min(PACKS[c.p].e.length - 1, c.e + Number(t.dataset.m)));
+  c.esp = false;
+  S.cons = cs; consultas(); hoy();
+ } else if (t.dataset.a) {
+  const a = ASU.find(x => x.id === t.dataset.a), i = Number(t.dataset.i), e = paso(a, i);
+  S.pasos[a.id + ':' + i] = e === 3 ? 1 : (e + 1) % 3;
+  asuntos(); hoy();
+ } else if (t.dataset.prop) {
+  S.ads = {...(S.ads || {}), [t.dataset.prop]: t.dataset.acc};
+  const p = propuestas().find(x => x.id === t.dataset.prop);
+  S.adslog = [...(S.adslog || []), (t.dataset.acc === 'si' ? 'aplicado' : 'descartado') + ': ' + p.t.replace(/"/g, '') + ', 16/12'];
+  metaAds(); $('n-ads').textContent = pendAds() ? String(pendAds()) : '';
+ }
+ else if (t.dataset.seo) {
+  const i = Number(t.dataset.seo), e = (S.seo || {})[i] ?? SEOTAREAS[i][1];
+  S.seo = {...(S.seo || {}), [i]: (e + 1) % 3}; seo();
+ }
+ else if (t.dataset.seoc) { S.seoc = t.dataset.seoc; seo(); }
+ else if (t.dataset.seop) { S.seop = t.dataset.seop; seo(); }
+ else if (t.dataset.seok) { S.seok = Number(t.dataset.seok); seo(); }
+ else if (t.dataset.seoplan) { const i = t.dataset.seoplan; S.seoplan = {...(S.seoplan || {}), [i]: !(S.seoplan || {})[i]}; seo(); }
+ else if (t.dataset.embp) { S.embp = Number(t.dataset.embp); embudo(); }
+ else if (t.dataset.resp) { S.resp = t.dataset.resp; vencimientos(); }
+ else if (t.dataset.cli) { S.cli = t.dataset.cli; clientes(); }
+});
+
+$('dlg-no').addEventListener('click', cerrar);
+$('dlg-si').addEventListener('click', () => {
+ if (!pendiente) return;
+ S.hechos[pendiente.v + ':' + pendiente.c] = {q: ($('dlg-quien').value || 'Sin nombre') + ($('dlg-nota').value ? ', ' + $('dlg-nota').value : '')};
+ cerrar(); mostrar();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('dlg').hidden) cerrar(); });
+
+$('pegar-btn').addEventListener('click', () => {
+ const txt = $('pegar').value.trim();
+ if (!txt) { $('pegar-res').textContent = 'Pegá un mensaje primero.'; return; }
+ const k = Object.keys(PACKS).find(k => PACKS[k].k && PACKS[k].k.test(txt)) || 'otra';
+ const cs = conss().map(c => ({...c}));
+ cs.unshift({id: 'n' + Date.now(), p: k, e: 0, n: txt.length > 60 ? txt.slice(0, 57) + '…' : txt, o: 'WhatsApp, recién pegada', esp: true});
+ S.cons = cs; S.pack = k;
+ $('pegar-res').textContent = k === 'otra' ? 'No nombra un pack: quedó en "Otras consultas".' : 'Es del pack ' + PACKS[k].n + '. Quedó en "Consulta".';
+ consultas(); hoy();
+});
+
+$('buscar').addEventListener('input', e => { S.q = e.target.value; documentos(); });
+
+window.addEventListener('hashchange', mostrar);
+
+const ICO = {hoy: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z', vencimientos: 'M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z', consultas: 'M4 5h16v11H8l-4 4z', clientes: 'M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM22 19v-1a4 4 0 0 0-3-3.9M16 4.1a3 3 0 0 1 0 5.8', asuntos: 'M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z', agenda: 'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', documentos: 'M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 13h6M9 17h6', diligencia: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z', instagram: 'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM17.5 6.5h.01', embudo: 'M3 4h18l-7 8v6l-4 2v-8z', 'meta-ads': 'M3 11v2a1 1 0 0 0 1 1h3l8 5V5L7 10H4a1 1 0 0 0-1 1zM19 9a4 4 0 0 1 0 6', seo: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4', mas: 'M5 12h.01M12 12h.01M19 12h.01'};
+document.querySelectorAll('#menu a').forEach(a => { const d = ICO[a.dataset.v]; if (d) a.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'); });
+
+function arrancar(d) {
+ if (d && typeof d === 'object' && d.hechos) S = {...S, ...d};
+ $('buscar').value = S.q || '';
+ mostrar();
+ window.claude?.hot?.snapshot?.(() => S);
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(arrancar) : arrancar(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
